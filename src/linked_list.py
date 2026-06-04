@@ -78,8 +78,7 @@ class LinkedList:
             El nodo que contiene data, o None si no existe.
         """
         # Esqueleto de referencia
-  
-        current = self.head
+          current = self.head
         while current is not None:
             if current.data == data:
                 return current
