@@ -75,3 +75,39 @@ def test_append_mantiene_el_orden_de_insercion():
     assert current is None
     assert len(ll) == 3
     assert str(ll) == "A -> B -> C"
+
+
+# ------------------------------------------------------------------ #
+# Pruebas Equipo C — search                                           #
+# ------------------------------------------------------------------ #
+
+def test_search_elemento_existente():
+    ll = LinkedList()
+
+    ll.append(10)
+    ll.append(20)
+    ll.append(30)
+
+    nodo = ll.search(20)
+
+    assert nodo is not None
+    assert nodo.data == 20
+
+
+def test_search_elemento_inexistente():
+    ll = LinkedList()
+
+    ll.append(10)
+    ll.append(20)
+
+    resultado = ll.search(99)
+
+    assert resultado is None
+
+
+def test_search_lista_vacia():
+    ll = LinkedList()
+
+    resultado = ll.search(10)
+
+    assert resultado is None
