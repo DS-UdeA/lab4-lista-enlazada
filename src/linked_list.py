@@ -49,7 +49,14 @@ class LinkedList:
         Args:
             data: El valor a insertar.
         """
-        raise NotImplementedError("Equipo A debe implementar append()")
+        new_node = Node(data)
+        if self.head is None:
+            self.head = new_node
+        else:
+            current = self.head
+            while current.next is not None:
+                current = current.next
+            current.next = new_node
 
     # ------------------------------------------------------------------ #
     # TODO — Equipo B: rama feature/delete                                #
@@ -63,18 +70,31 @@ class LinkedList:
         Returns:
             True si el nodo fue eliminado, False si no se encontró.
         """
-        raise NotImplementedError("Equipo B debe implementar delete()")
+        # Esqueleto de referencia
+    def delete(self, data):
+        if self.head is None:
+            return False
+        if self.head.data == data:
+            # eliminar head
+            self.head = self.head.next
+            return True
+        current = self.head
+        while current.next is not None:
+            if current.next.data == data:
+                # saltar el nodo siguiente
+                current.next = current.next.next
+                return True
+            current = current.next
+        return False
 
     # ------------------------------------------------------------------ #
     # TODO — Equipo C: rama feature/search                                #
     # ------------------------------------------------------------------ #
+
     def search(self, data):
-        """Busca un valor en la lista.
-
-        Args:
-            data: El valor a buscar.
-
-        Returns:
-            El nodo que contiene data, o None si no existe.
-        """
-        raise NotImplementedError("Equipo C debe implementar search()")
+        current = self.head
+        while current is not None:
+            if current.data == data:
+                return current
+            current = current.next
+        return None
