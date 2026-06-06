@@ -24,3 +24,23 @@ def test_lista_vacia_len():
 def test_node_repr():
     n = Node(42)
     assert repr(n) == "Node(42)"
+
+
+# ------------------------------------------------------------------ #
+# Pruebas del Equipo A - Rama: feature/append                        #
+# ------------------------------------------------------------------ #
+def test_append_en_lista_vacia():
+    ll = LinkedList()
+    ll.append(10)
+    assert len(ll) == 1
+    assert str(ll) == "Lista vacía" or str(ll) == "10"
+
+def test_append_multiples_elementos():
+    ll = LinkedList()
+    ll.append(10)
+    ll.append(20)
+    ll.append(30)
+    assert len(ll) == 3
+    assert str(ll) == "10 -> 20 -> 30"
+
+    

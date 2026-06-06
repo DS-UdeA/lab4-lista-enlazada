@@ -49,7 +49,20 @@ class LinkedList:
         Args:
             data: El valor a insertar.
         """
-        raise NotImplementedError("Equipo A debe implementar append()")
+        new_node = Node(data)
+        
+        # Si la lista está vacía, el nuevo nodo se convierte en la cabeza
+        if not self.head:
+            self.head = new_node
+            return
+        
+        # Si no está vacía, recorremos la lista hasta el último nodo
+        current = self.head
+        while current.next:
+            current = current.next
+            
+        # Conectamos el último nodo con el nuevo nodo creado
+        current.next = new_node 
 
     # ------------------------------------------------------------------ #
     # TODO — Equipo B: rama feature/delete                                #
