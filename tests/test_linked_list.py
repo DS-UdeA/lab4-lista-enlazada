@@ -29,18 +29,27 @@ def test_node_repr():
 # ------------------------------------------------------------------ #
 # Pruebas del Equipo A - Rama: feature/append                        #
 # ------------------------------------------------------------------ #
-def test_append_en_lista_vacia():
+
+def test_append_un_elemento():
     ll = LinkedList()
     ll.append(10)
+    assert ll.head is not None
+    assert ll.head.data == 10
     assert len(ll) == 1
-    assert str(ll) == "Lista vacía" or str(ll) == "10"
 
-def test_append_multiples_elementos():
+def test_append_varios_elementos():
     ll = LinkedList()
-    ll.append(10)
-    ll.append(20)
-    ll.append(30)
+    ll.append(1)
+    ll.append(2)
+    ll.append(3)
+    assert str(ll) == "1 -> 2 -> 3"
     assert len(ll) == 3
-    assert str(ll) == "10 -> 20 -> 30"
 
-    
+def test_append_orden_preservado():
+    ll = LinkedList()
+    for v in [5, 10, 15]:
+        ll.append(v)
+    current = ll.head
+    for expected in [5, 10, 15]:
+        assert current.data == expected
+        current = current.next
