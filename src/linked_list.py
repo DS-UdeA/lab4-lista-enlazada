@@ -49,21 +49,37 @@ class LinkedList:
         Args:
             data: El valor a insertar.
         """
-        raise NotImplementedError("Equipo A debe implementar append()")
+        new_node = Node(data)
+        
+        # Si la lista está vacía, el nuevo nodo se convierte en la cabeza
+        if not self.head:
+            self.head = new_node
+            return
+        
+        # Si no está vacía, recorremos la lista hasta el último nodo
+        current = self.head
+        while current.next:
+            current = current.next
+            
+        # Conectamos el último nodo con el nuevo nodo creado
+        current.next = new_node 
 
     # ------------------------------------------------------------------ #
     # TODO — Equipo B: rama feature/delete                                #
     # ------------------------------------------------------------------ #
     def delete(self, data):
-        """Elimina el primer nodo cuyo valor sea igual a data.
-
-        Args:
-            data: El valor a eliminar.
-
-        Returns:
-            True si el nodo fue eliminado, False si no se encontró.
-        """
-        raise NotImplementedError("Equipo B debe implementar delete()")
+        if self.head is None:
+            return False
+        if self.head.data == data:
+            self.head = self.head.next
+            return True
+        current = self.head
+        while current.next is not None:
+            if current.next.data == data:
+                current.next = current.next.next
+                return True
+            current = current.next
+        return False
 
     # ------------------------------------------------------------------ #
     # TODO — Equipo C: rama feature/search                                #
